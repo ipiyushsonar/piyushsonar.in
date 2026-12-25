@@ -1,87 +1,72 @@
-# Piyush Sonar's Portfolio
+# piyushsonar.in
 
-<!-- add cloudflare pages build status -->
-[![GitHub license](https://img.shields.io/github/license/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/blob/main/LICENSE)
+Personal portfolio website for [Piyush A. Sonar](https://piyushsonar.in), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript 7**, and **Tailwind CSS 4**, statically exported and deployed to **Cloudflare Pages**.
+
+[![License: MIT](https://img.shields.io/github/license/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/blob/main/LICENSE.md)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-blue)](https://piyushsonar.in)
-[![GitHub closed issues](https://img.shields.io/github/issues-closed/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/issues?q=is%3Aissue+is%3Aclosed)
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/pulls)
 [![GitHub last commit](https://img.shields.io/github/last-commit/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/commits/main)
-[![GitHub top language](https://img.shields.io/github/languages/top/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in)
-[![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/9721/badge)](https://www.bestpractices.dev/projects/9721)
-<!-- [![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/pulls?q=is%3Apr+is%3Aclosed)
-[![GitHub repo size](https://img.shields.io/github/repo-size/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in)
-[![GitHub contributors](https://img.shields.io/github/contributors/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/graphs/contributors) 
-[![GitHub release](https://img.shields.io/github/v/release/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/releases)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/graphs/commit-activity)
-[![GitHub language count](https://img.shields.io/github/languages/count/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in)
-[![GitHub sponsors](https://img.shields.io/github/sponsors/ipiyushsonar)](https://github.com/sponsors/ipiyushsonar)
-[![GitHub discussions](https://img.shields.io/github/discussions/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/discussions)-->
 
+## Stack
 
-This repo contains the source code for [piyushsonar.in](https://piyushsonar.in). It is built using [Next.js](https://nextjs.org/).
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, `output: "export"`)
+- **UI:** [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Heroicons](https://heroicons.com/)
+- **Language:** [TypeScript 7](https://www.typescriptlang.org/)
+- **Linting & Formatting:** [ESLint 10](https://eslint.org/) (JS/config), [Oxlint](https://oxc.rs/) (TS/React/Next/a11y), [Prettier](https://prettier.io/)
+- **Package Manager:** [pnpm](https://pnpm.io/) (overrides and build policies in `pnpm-workspace.yaml`)
+- **Hosting:** [Cloudflare Pages](https://pages.cloudflare.com/)
 
-## Technologies
+## Project Structure
 
-- [Next.js](https://nextjs.org/): React framework.
-- [MDX](https://mdxjs.com/): Markdown for the component era.
-- [Theme UI](https://theme-ui.com/): Themeable design system.
-- [TypeScript](https://www.typescriptlang.org/): Typed JavaScript.
-- [ESLint](https://eslint.org/): Linter.
-- [Prettier](https://prettier.io/): Code formatter.
-- [Husky](https://typicode.github.io/husky/): Git hooks.
-- [RSS](https://en.wikipedia.org/wiki/RSS): Rich Site Summary.
-- [Cloudflare Pages](https://pages.cloudflare.com/): Static site hosting.
-
-## Configuration
-- `theme`: Theme UI theme configuration, which includes settings for colors, fonts, and other design elements.
-- `siteMetadata`: Metadata used in the site.
-- `socials`: Social media links.
-- `menu`: Navigation links.
-- `feed`: RSS feed configuration.
-- `mdx`: MDX configuration.
+```text
+app/
+  globals.css          # Tailwind v4 theme tokens & base styles
+  icon.png             # App Router favicon
+  layout.tsx           # Root layout, fonts, Metadata API & JSON-LD schema
+  manifest.ts          # Static web app manifest
+  not-found.tsx        # Branded 404 page
+  page.tsx             # Home page (Server Component)
+  robots.ts            # Static robots.txt
+  sitemap.ts           # Static sitemap.xml
+components/
+  container.tsx        # Centered max-width layout container
+  home/                # Hero, About, Projects, Footer sections
+  lib/                 # Reusable UI primitives (Header, Paragraph, Link, LinkButton)
+data/
+  portfolio.ts         # Centralized profile, projects, and social links
+lib/
+  cn.ts                # Zero-dependency class name helper
+public/
+  _headers             # Cloudflare Pages security & caching headers
+  og.png               # Open Graph preview image (1200x630)
+  projects/            # Optimized WebP project screenshots
+  .well-known/         # Domain verification files
+```
 
 ## Customization
 
-This section provides instructions on how to customize various aspects of the website to fit your personal preferences and requirements.
+Edit [`data/portfolio.ts`](data/portfolio.ts) to update your bio, role, location, projects, tags, screenshots, or social links.
 
-- Update `siteMetadata`, `theme`, `socials`, `menu`, `feed`, and `mdx` in `config.ts`.
-- Add custom components to `components`.
-- Add custom layouts to `layouts`.
-- Add utility functions to `lib`.
-- Add styles to `styles`.
-- Add pages to `pages`.
-- Add static assets to `public`.
+## Local Development
 
-
-### Prerequisites
-
-Before you start, ensure you have [pnpm](https://pnpm.io/) installed. Then, install the project dependencies by running:
+Prerequisites: Node.js `>=22` (see `.node-version`) and `pnpm`.
 
 ```sh
 pnpm install
-```
-
-### Development
-
-To start the development server and preview the website locally, run the following command:
-
-```sh
 pnpm dev
 ```
 
-Then visit [http://localhost:3000/](http://localhost:3000/) to preview the website.
+Open [http://localhost:3000/](http://localhost:3000/) to preview.
 
-### Static build
+## Scripts
 
-The static build process generates a static version of the website, which can be deployed to any static hosting service. To build a static version of the website to the `out` folder, run:
-
-```sh
-pnpm build
-```
-
-After building, you can run the static build locally with:
-
-```sh
-pnpm start
-```
+| Command                | Description                                         |
+| :--------------------- | :-------------------------------------------------- |
+| `pnpm dev`             | Start the local Next.js dev server                  |
+| `pnpm build`           | Build the static export into `out/`                 |
+| `pnpm preview`         | Serve the static `out/` directory locally           |
+| `pnpm typecheck`       | Run TypeScript type checking (`tsc --noEmit`)       |
+| `pnpm lint`            | Run ESLint (JS/MJS) and Oxlint (TS/React/Next/a11y) |
+| `pnpm prettier:check`  | Check formatting across the repo                    |
+| `pnpm prettier:format` | Format files with Prettier                          |
+| `pnpm clean:build`     | Remove `.next/` and `out/`                          |
