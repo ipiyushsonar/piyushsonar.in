@@ -1,16 +1,17 @@
-import React from "react";
 import Hero from "../components/home/hero";
 import About from "../components/home/about";
 import Projects from "../components/home/projects";
 import Footer from "../components/home/footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <React.Fragment>
+    <div className="flex min-h-screen flex-col">
       <Hero />
-      <About />
-      <Projects />
+      <main id="main-content" className="flex-1">
+        <About />
+        <Projects />
+      </main>
       <Footer />
-    </React.Fragment>
+    </div>
   );
 }

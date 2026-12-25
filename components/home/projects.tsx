@@ -1,146 +1,66 @@
-import React from "react";
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import Image from "next/image";
 import Container from "../container";
 import Header from "../lib/header";
 import Paragraph from "../lib/paragraph";
-import Link from "../lib/link";
-import Button from "../lib/button";
-import Image from "next/image";
+import LinkButton from "../lib/link-button";
+import { PROJECTS, type ProjectItem } from "../../data/portfolio";
 
-interface LinkProps {
-	text: string;
-	url: string;
-}
+function ProjectCard({ project }: { project: ProjectItem }) {
+  return (
+    <article className="group flex flex-col gap-5 rounded-2xl border border-slate-800/90 bg-slate-900/60 p-5 shadow-lg shadow-slate-950/30 backdrop-blur-xs transition-colors duration-200 hover:border-slate-700 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <Header as="h3" title={project.title} className="mb-1.5" />
+          <Paragraph className="text-slate-400">
+            {project.description}
+          </Paragraph>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {project.links.map((link) => (
+            <LinkButton
+              key={link.url}
+              href={link.url}
+              label={link.label}
+              external
+            />
+          ))}
+        </div>
+      </div>
 
-function ProjectLink(props: LinkProps) {
-	const { text, url } = props;
+      <div className="flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full border border-slate-700/70 bg-slate-800/80 px-2.5 py-0.5 font-mono text-xs text-slate-300"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
 
-	return (
-		<Link external href={url} underline={false}>
-			<Button icon={<ArrowTopRightOnSquareIcon width={20} />} text={text} />
-		</Link>
-	);
-}
-
-interface ProjectProps {
-	description: string;
-	image: string;
-	links: [string, string][];
-	title: string;
-}
-
-function Project(props: ProjectProps) {
-	const { description, image, links, title } = props;
-
-	return (
-		<div className="flex flex-col">
-			<div className="flex space-x-2">
-				<Header title={title} className="mb-2 grow" />
-				{links.map(([text, url]) => (
-					<ProjectLink text={text} url={url} key={url} />
-				))}
-			</div>
-			<Paragraph className="mb-3">{description}</Paragraph>
-			<div className="flex items-center justify-center w-full p-4 mb-8 rounded-lg project-backdrop sm:p-8">
-				<Image
-					className="max-h-full rounded-sm shadow-lg sm:rounded-lg shadow-yellow-900"
-					alt=""
-					src={`https://raw.githubusercontent.com/ipiyushsonar/piyushsonar.in/main/public/projects/${image}`}
-					unoptimized
-				/>
-			</div>
-		</div>
-	);
+      <div className="project-backdrop flex w-full items-center justify-center overflow-hidden rounded-xl p-4 sm:p-6">
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          sizes="(max-width: 768px) 100vw, 700px"
+          className="h-auto max-h-full w-auto max-w-full rounded-md shadow-xl shadow-amber-950/40 transition-transform duration-300 group-hover:scale-[1.015]"
+        />
+      </div>
+    </article>
+  );
 }
 
 export default function Projects() {
-	return (
-		<Container>
-			<>
-				<Header title='Projects' />
-				<Project
-					title='Wikitrivia'
-					description=' Wikidata as a trivia card game.'
-					image='wikitrivia.png'
-					links={[
-						['Website', 'https://wikitrivia.tomjwatson.com/'],
-						['Source', 'https://github.com/ipiyushsonar/wikitrivia'],
-					]}
-				/>
-				{/* <Project
-					title='BreakTimer'
-					description='Cross-platform application for managing periodic breaks.'
-					image='breaktimer.png'
-					links={[
-						['Website', 'https://breaktimer.app'],
-						['Source', 'https://github.com/tom-james-watson/breaktimer-app'],
-					]}
-				/> */}
-				<Project
-					title='p2p.chat'
-					description='P2P video conferencing powered by WebRTC.'
-					image='p2p-chat.png'
-					links={[
-						['Website', 'https://p2p.chat'],
-						['Source', 'https://github.com/ipiyushsonar/p2p.chat'],
-					]}
-				/>
-				{/* <Project
-					title='Emote'
-					description='Emoji Picker for Linux written in GTK3.'
-					image='emote.png'
-					links={[['Source', 'https://github.com/tom-james-watson/emote']]}
-				/> */}
-				<Project
-					title='detoxed.news'
-					description='The important news, without the toxicity.'
-					image='detoxed-news.png'
-					links={[
-						['Website', 'https://detoxed.news'],
-						['Source', 'https://github.com/ipiyushsonar/detoxed.news'],
-					]}
-				/>
-				{/* <Project
-					title='Waystops'
-					description="The backpacker's guidemap."
-					image='waystops.png'
-					links={[['Website', 'https://waystops.com']]}
-				/>
-				<Project
-					title='WebTorrent Protocol'
-					description='Proof-of-concept distributed web powered by WebTorrents.'
-					image='wtp-ext.png'
-					links={[['Source', 'https://github.com/tom-james-watson/wtp-ext']]}
-				/>
-				<Project
-					title='dcp'
-					description='Remote file copy, powered by the Dat protocol.'
-					image='dcp.png'
-					links={[['Source', 'https://github.com/tom-james-watson/dat-cp']]}
-				/>
-				<Project
-					title='Old Reddit Redirect'
-					description='Ensure Reddit always loads the old design.'
-					image='old-reddit-redirect.png'
-					links={[
-						[
-							'Source',
-							'https://github.com/tom-james-watson/old-reddit-redirect',
-						],
-					]}
-				/>
-				<Project
-					title='Reddit Comment Collapser'
-					description='A more elegant solution for collapsing reddit comment trees.'
-					image='reddit-comment-collapser.png'
-					links={[
-						[
-							'Source',
-							'https://github.com/tom-james-watson/reddit-comment-collapser',
-						],
-					]}
-				/> */}
-			</>
-		</Container>
-	);
+  return (
+    <section id="projects" aria-labelledby="projects-heading" className="py-12">
+      <Container>
+        <Header id="projects-heading" title="Selected Projects" />
+        <div className="flex flex-col gap-8">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
 }

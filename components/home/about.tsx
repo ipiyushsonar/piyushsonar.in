@@ -1,19 +1,17 @@
-import React from "react";
 import Container from "../container";
 import Header from "../lib/header";
 import Paragraph from "../lib/paragraph";
+import { SITE } from "../../data/portfolio";
 
 export default function About() {
   return (
-    <Container>
-      <>
-        <Header title="About" />
-        <Paragraph>
-          Hi, I&apos;m Piyush - software engineer and open source enthusiast. When
-          I&apos;m not coding, you&apos;ll find me playing tennis or reading
-          too many types of books.
+    <section id="about" aria-labelledby="about-heading" className="py-12">
+      <Container>
+        <Header id="about-heading" title="About" />
+        <Paragraph className="max-w-prose text-lg text-slate-200">
+          {SITE.about}
         </Paragraph>
-      </>
-    </Container>
+      </Container>
+    </section>
   );
 }
