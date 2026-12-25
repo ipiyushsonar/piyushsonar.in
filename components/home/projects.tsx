@@ -8,14 +8,14 @@ import { PROJECTS, type ProjectItem } from "../../data/portfolio";
 function ProjectCard({ project }: { project: ProjectItem }) {
   return (
     <article className="group flex flex-col gap-5 rounded-2xl border border-slate-800/90 bg-slate-900/60 p-5 shadow-lg shadow-slate-950/30 backdrop-blur-xs transition-colors duration-200 hover:border-slate-700 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 sm:flex-1">
           <Header as="h3" title={project.title} className="mb-1.5" />
           <Paragraph className="text-slate-400">
             {project.description}
           </Paragraph>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {project.links.map((link) => (
             <LinkButton
               key={link.url}
