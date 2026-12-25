@@ -1,22 +1,16 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@config '../tailwind.config.js';
-
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  html,
+  body,
+  #__next {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #1e293b;
   }
 }
 
@@ -35,19 +29,4 @@
     hsl(48deg 97% 77%) 100%
   );
   aspect-ratio: 16 / 9;
-}
-
-@layer utilities {
-  html,
-  body,
-  #__next {
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden;
-  }
-
-  body {
-    /* slate-800 */
-    background-color: #1e293b;
-  }
 }
