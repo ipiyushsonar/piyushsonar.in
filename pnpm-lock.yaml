@@ -172,12 +172,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  postcss: ^8.5.32
-  yaml: ^2.8.3
-  minimatch@10: ^11.0.12
-  minimatch@11: ^11.0.12
-  glob@14: ^14.0.9
-  cross-spawn@7: ^7.1.2
+  postcss: ^8.5.35
 
 importers:
 
@@ -221,7 +216,7 @@ importers:
         specifier: ^1.99.0
         version: 1.99.0
       postcss:
-        specifier: ^8.5.32
+        specifier: ^8.5.35
         version: 8.5.35
       prettier:
         specifier: ^3.10.3

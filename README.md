@@ -2,8 +2,8 @@
 
 Personal portfolio website for [Piyush A. Sonar](https://piyushsonar.in), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript 7**, and **Tailwind CSS 4**, statically exported and deployed to **Cloudflare Pages**.
 
+[![CI](https://github.com/ipiyushsonar/piyushsonar.in/actions/workflows/ci.yml/badge.svg)](https://github.com/ipiyushsonar/piyushsonar.in/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/blob/main/LICENSE.md)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-blue)](https://piyushsonar.in)
 [![GitHub last commit](https://img.shields.io/github/last-commit/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/commits/main)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/9721/badge)](https://www.bestpractices.dev/projects/9721)
 
@@ -13,7 +13,7 @@ Personal portfolio website for [Piyush A. Sonar](https://piyushsonar.in), built 
 - **UI:** [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Heroicons](https://heroicons.com/)
 - **Language:** [TypeScript 7](https://www.typescriptlang.org/)
 - **Linting & Formatting:** [ESLint 10](https://eslint.org/) (JS/config), [Oxlint](https://oxc.rs/) (TS/React/Next/a11y), [Prettier](https://prettier.io/)
-- **Package Manager:** [pnpm](https://pnpm.io/) (overrides and build policies in `pnpm-workspace.yaml`)
+- **Package Manager:** [pnpm](https://pnpm.io/) (build script policies in `pnpm-workspace.yaml`)
 - **Hosting:** [Cloudflare Pages](https://pages.cloudflare.com/)
 
 ## Project Structure
@@ -38,6 +38,7 @@ lib/
   cn.ts                # Zero-dependency class name helper
 public/
   _headers             # Cloudflare Pages security & caching headers
+  favicon.png          # Icon referenced by manifest.webmanifest
   og.png               # Open Graph preview image (1200x630)
   projects/            # Optimized WebP project screenshots
   .well-known/         # Domain verification files
@@ -45,11 +46,11 @@ public/
 
 ## Customization
 
-Edit [`data/portfolio.ts`](data/portfolio.ts) to update your bio, role, location, projects, tags, screenshots, or social links.
+Edit [`data/portfolio.ts`](data/portfolio.ts) to update bio, role, location, projects, tags, screenshots, or social links.
 
 ## Local Development
 
-Prerequisites: Node.js `>=22` (see `.node-version`) and `pnpm`.
+Prerequisites: Node.js `>=22` (see [`.node-version`](.node-version)) and `pnpm` (see `packageManager` in [`package.json`](package.json)).
 
 ```sh
 pnpm install
@@ -70,3 +71,14 @@ Open [http://localhost:3000/](http://localhost:3000/) to preview.
 | `pnpm prettier:check`  | Check formatting across the repo                    |
 | `pnpm prettier:format` | Format files with Prettier                          |
 | `pnpm clean:build`     | Remove `.next/` and `out/`                          |
+
+## Deployment
+
+Pushes to `main` are deployed via **Cloudflare Pages** using the static export directory `out/` (configured in [`wrangler.toml`](wrangler.toml)), Node version from [`.node-version`](.node-version), and HTTP security/cache headers from [`public/_headers`](public/_headers).
+
+## Maintenance
+
+- **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `prettier:check`, `lint`, `typecheck`, and `build` with SHA-pinned GitHub Actions.
+- **Dependencies:** Weekly grouped updates for npm and GitHub Actions via [`.github/dependabot.yml`](.github/dependabot.yml), plus PR vulnerability checks in [`.github/workflows/dependency-review.yml`](.github/workflows/dependency-review.yml) (`fail-on-severity: moderate`).
+- **Security:** See [`SECURITY.md`](SECURITY.md).
+- **License:** [MIT](LICENSE.md).

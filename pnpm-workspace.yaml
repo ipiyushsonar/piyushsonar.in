@@ -1,10 +1,5 @@
 overrides:
-  postcss: ^8.5.32
-  yaml: ^2.8.3
-  minimatch@10: ^11.0.12
-  minimatch@11: ^11.0.12
-  glob@14: ^14.0.9
-  cross-spawn@7: ^7.1.2
+  postcss: ^8.5.35
 
 allowBuilds:
   "@parcel/watcher": false
