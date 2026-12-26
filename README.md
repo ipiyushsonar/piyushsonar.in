@@ -3,7 +3,6 @@
 Personal portfolio website for [Piyush A. Sonar](https://piyushsonar.in), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript 7**, and **Tailwind CSS 4**, statically exported and deployed to **Cloudflare Pages**.
 
 [![CI](https://github.com/ipiyushsonar/piyushsonar.in/actions/workflows/ci.yml/badge.svg)](https://github.com/ipiyushsonar/piyushsonar.in/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/blob/main/LICENSE.md)
 [![GitHub last commit](https://img.shields.io/github/last-commit/ipiyushsonar/piyushsonar.in)](https://github.com/ipiyushsonar/piyushsonar.in/commits/main)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/9721/badge)](https://www.bestpractices.dev/projects/9721)
 
@@ -81,4 +80,3 @@ Pushes to `main` are deployed via **Cloudflare Pages** using the static export d
 - **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `prettier:check`, `lint`, `typecheck`, and `build` with SHA-pinned GitHub Actions.
 - **Dependencies:** Weekly grouped updates for npm and GitHub Actions via [`.github/dependabot.yml`](.github/dependabot.yml), plus PR vulnerability checks in [`.github/workflows/dependency-review.yml`](.github/workflows/dependency-review.yml) (`fail-on-severity: moderate`).
 - **Security:** See [`SECURITY.md`](SECURITY.md).
-- **License:** [MIT](LICENSE.md).
