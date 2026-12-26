@@ -1,47 +1,35 @@
-import React from "react";
 import Container from "../container";
 import Header from "../lib/header";
-import Link from "../lib/link";
-import Button from "../lib/button";
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import LinkButton from "../lib/link-button";
+import { SITE, SOCIAL_LINKS } from "../../data/portfolio";
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
-	return (
-		<Container>
-			<>
-				<Header title='Contact' />
-				<Header title='Links' />
-				<div className='pb-10 flex flex-row gap-3'>
-					<Link
-						external
-						href='https://www.github.com/ipiyushsonar'
-						underline={false}
-					>
-						<Button icon={<ArrowTopRightOnSquareIcon width={20} />} text='GitHub' />
-					</Link>
-					<Link
-						external
-						href='https://twitter.com/ipiyushsonar'
-						underline={false}
-					>
-						<Button icon={<ArrowTopRightOnSquareIcon width={20} />} text='Twitter' />
-					</Link>
-					<Link
-						external
-						href='https://www.linkedin.com/in/ipiyushsonar/'
-						underline={false}
-					>
-						<Button icon={<ArrowTopRightOnSquareIcon width={20} />} text='LinkedIn' />
-					</Link>
-					<Link
-						external
-						href="https://fosstodon.org/@ipiyushsonar"
-						underline={false}
-					>
-						<Button icon={<ArrowTopRightOnSquareIcon width={20} />} text='Mastodon' />
-					</Link>
-				</div>
-			</>
-		</Container>
-	);
+  return (
+    <footer
+      id="connect"
+      aria-labelledby="connect-heading"
+      className="mt-10 border-t border-slate-800/80 pt-12 pb-16"
+    >
+      <Container>
+        <Header id="connect-heading" title="Connect" />
+        <div className="flex flex-wrap gap-3">
+          {SOCIAL_LINKS.map((link) => (
+            <LinkButton
+              key={link.url}
+              href={link.url}
+              label={link.label}
+              rel={link.rel}
+              external
+            />
+          ))}
+        </div>
+
+        <p className="mt-12 font-mono text-xs text-slate-500">
+          © {CURRENT_YEAR} {SITE.name}
+        </p>
+      </Container>
+    </footer>
+  );
 }

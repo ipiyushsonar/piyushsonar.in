@@ -1,13 +1,15 @@
-import classNames from "classnames";
-import React from "react";
+import type React from "react";
+import { cn } from "../../lib/cn";
 
 interface ParagraphProps {
   children: React.ReactNode;
   className?: string;
 }
 
-export default function Paragraph(props: ParagraphProps) {
-  const { children, className } = props;
-
-  return <p className={classNames(className, "mb-5")}>{children}</p>;
+export default function Paragraph({ children, className }: ParagraphProps) {
+  return (
+    <p className={cn("text-base leading-relaxed text-slate-300", className)}>
+      {children}
+    </p>
+  );
 }

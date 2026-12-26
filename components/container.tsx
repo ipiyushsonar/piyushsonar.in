@@ -1,15 +1,15 @@
-import React from "react";
+import type React from "react";
+import { cn } from "../lib/cn";
 
-interface Props {
+interface ContainerProps {
   children: React.ReactNode;
+  className?: string;
 }
 
-export default function Container(props: Props) {
-  const { children } = props;
-
+export default function Container({ children, className }: ContainerProps) {
   return (
-    <section className="my-16 mx-4 sm:mx-20">
-      <div className="max-w-(--breakpoint-md) m-auto">{children}</div>
-    </section>
+    <div className={cn("mx-auto w-full max-w-3xl px-6 sm:px-8", className)}>
+      {children}
+    </div>
   );
 }

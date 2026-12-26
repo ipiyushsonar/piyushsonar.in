@@ -1,30 +1,22 @@
-import js from '@eslint/js';
-import globals from 'globals';
-import reactHooks from 'eslint-plugin-react-hooks';
-import nextPlugin from '@next/eslint-plugin-next';
+import js from "@eslint/js";
+import globals from "globals";
 
-// eslint-plugin-react does not support ESLint 10 yet (crashes on removed context.getFilename), so it is left out.
-// typescript-eslint does not support TypeScript 7 yet, so .ts/.tsx files are not
-// parsed by ESLint; `pnpm run typecheck` (tsc --noEmit) covers them instead.
+// TypeScript, React, Next.js, and jsx-a11y rules for .ts/.tsx are enforced by
+// oxlint (see .oxlintrc.json) while TypeScript 7 support lands in typescript-eslint.
 export default [
-  { ignores: ['.next/', 'out/', 'node_modules/', '**/*.ts', '**/*.tsx'] },
+  { ignores: [".next/", "out/", "node_modules/", "**/*.ts", "**/*.tsx"] },
   js.configs.recommended,
   {
-    files: ['**/*.{js,jsx,mjs,cjs}'],
+    files: ["**/*.{js,jsx,mjs,cjs}"],
     languageOptions: {
-      ecmaVersion: 2021,
-      sourceType: 'module',
-      globals: { ...globals.browser, ...globals.es2021 },
+      ecmaVersion: "latest",
+      sourceType: "module",
+      globals: { ...globals.browser, ...globals.es2024 },
       parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    plugins: { 'react-hooks': reactHooks, '@next/next': nextPlugin },
-    rules: {
-      ...reactHooks.configs.recommended.rules,
-      ...nextPlugin.configs['core-web-vitals'].rules,
     },
   },
   {
-    files: ['**/*.{js,cjs}'],
-    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+    files: ["**/*.{js,cjs}"],
+    languageOptions: { sourceType: "commonjs", globals: globals.node },
   },
 ];

@@ -1,2 +1,7 @@
-# Build files
-.next
+# Build & generated files
+.next/
+out/
+node_modules/
+.eslintcache
+tsconfig.tsbuildinfo
+pnpm-lock.yaml
